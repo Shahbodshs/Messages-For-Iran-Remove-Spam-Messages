@@ -197,12 +197,14 @@ import java.util.*
                             val messageText=remember(m.body,textColor,selection) {
                                 buildAnnotatedString {
                                     append(m.body)
+                                    val urlRanges=mutableListOf<IntRange>()
                                     val matcher=Patterns.WEB_URL.matcher(m.body)
                                     while(matcher.find()) {
                                         val start=matcher.start()
                                         var end=matcher.end()
                                         while(end>start && m.body[end-1] in ".,!?;:،؛؟)]}") end--
                                         if(end==start || (start>0 && m.body[start-1]=='@')) continue
+                                        urlRanges.add(start until end)
                                         val link=m.body.substring(start,end)
                                         val url=if(link.startsWith("http://",true) || link.startsWith("https://",true)) link else "https://$link"
                                         addLink(LinkAnnotation.Clickable(
@@ -219,6 +221,22 @@ import java.util.*
                                                     }
                                                 }
                                             }),start,end)
+                                    }
+                                    findVerificationCodes(m.body).forEach { code ->
+                                        if(urlRanges.none { it.first < code.last + 1 && code.first <= it.last }) {
+                                            val value=m.body.substring(code.first,code.last+1)
+                                            addLink(LinkAnnotation.Clickable(
+                                                tag="copy-code:$value",
+                                                styles=TextLinkStyles(style=SpanStyle(color=textColor,textDecoration=TextDecoration.Underline)),
+                                                linkInteractionListener={
+                                                    if(selection.isNotEmpty()) {
+                                                        selection=if(m.id in selection) selection-m.id else selection+m.id
+                                                    } else {
+                                                        clipboard.setText(AnnotatedString(value))
+                                                        Toast.makeText(context,s("Code copied","کد کپی شد"),Toast.LENGTH_SHORT).show()
+                                                    }
+                                                }),code.first,code.last+1)
+                                        }
                                     }
                                 }
                             }
