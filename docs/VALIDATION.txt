@@ -1,0 +1,17 @@
+Messages 1.0 validation
+
+APK assembly: passed
+APK v2 signature verification: passed
+Android lint: 0 errors, 7 warnings
+Native ARM64/x86_64 libraries: 16 KB ELF segment alignment verified
+
+Local test suites:
+- app.nava.core.SpamClassifierTest: 24 passed, 0 failed, 0 skipped
+- app.nava.sms.ConversationSearchTest: 4 passed, 0 failed, 0 skipped
+- app.nava.sms.RepositoryContractTest: 20 passed, 0 failed, 0 skipped
+- app.nava.sms.UiRenderTest: 25 passed, 0 failed, 0 skipped
+
+Compose previews: actual native UI rendered with Robolectric and deterministic fixtures. No demo messages are installed.
+Android instrumentation test APK: compiled. Device tests were not run because the Windows emulator crashed before boot.
+Real SIM sending/receiving, delivery reports, dual SIM and OEM background behavior: require physical-phone validation.
+MMS transport and RCS: unsupported.
