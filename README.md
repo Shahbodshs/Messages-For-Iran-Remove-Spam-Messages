@@ -1,4 +1,4 @@
-# پیام‌ها
+# Messages
 
 [English](README.en.md) · [راهنمای ساخت و توسعه](docs/DEVELOPMENT.md) · [قواعد تشخیص هرزنامه](docs/FILTERING.md)
 
