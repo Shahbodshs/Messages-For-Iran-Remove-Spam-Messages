@@ -36,7 +36,7 @@ Google documents the [restricted-settings steps](https://support.google.com/andr
 **SHA-256 of Messages-1.0.1.apk**
 
 ```
-19000c955b1fb4f97cc4feea6ad4b7b9c437b1e61e77b033c077ffce8fdee21
+19000c955b1fb4f97cc4f4eea6ad4b7b9c437b1e61e77b033c077ffce8fdee21
 ```
 
 ## Privacy, distribution and scan results

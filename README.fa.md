@@ -39,7 +39,7 @@
 **SHA-256 فایل Messages-1.0.1.apk**
 
 ```
-19000c955b1fb4f97cc4feea6ad4b7b9c437b1e61e77b033c077ffce8fdee21
+19000c955b1fb4f97cc4f4eea6ad4b7b9c437b1e61e77b033c077ffce8fdee21
 ```
 
 ## حریم خصوصی، انتشار و نتیجهٔ اسکن
