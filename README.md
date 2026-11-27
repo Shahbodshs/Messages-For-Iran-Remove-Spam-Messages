@@ -1,66 +1,69 @@
-# Messages
+# پیام‌ها
 
-[فارسی](README.fa.md) · [Build and development](docs/DEVELOPMENT.md) · [Filtering rules](docs/FILTERING.md)
+[English](README.en.md) · [راهنمای ساخت و توسعه](docs/DEVELOPMENT.md) · [قواعد تشخیص هرزنامه](docs/FILTERING.md)
 
-Messages is an Android SMS app made with Iranian users in mind. Iranian phones can receive a large volume of Persian promotional texts, and some may reach the inbox in Google Messages. This project applies local rules tailored to Iranian sender formats and common Persian advertising language to help keep those messages in a separate spam folder.
+پیام‌ها یک برنامهٔ پیامک اندروید است که با توجه به نیاز کاربران ایرانی ساخته شده است. بسیاری از کاربران روزانه پیامک‌های تبلیغاتی فارسی دریافت می‌کنند و ممکن است بعضی از آن‌ها وارد صندوق اصلی Google Messages شوند. این برنامه با قواعد محلی برای قالب فرستنده‌های ایرانی و عبارت‌های تبلیغاتی فارسی، پیام‌های مشکوک را در پوشهٔ جداگانهٔ هرزنامه قرار می‌دهد.
 
-The app is independent and is not affiliated with Google. It supports Android 8.0 and newer and currently handles SMS. MMS sending and downloading, and RCS, are not supported.
+این پروژه مستقل است و وابستگی به گوگل ندارد. از اندروید ۸ به بالا و پیامک پشتیبانی می‌کند. ارسال و دریافت محتوای MMS و قابلیت RCS در نسخهٔ فعلی پشتیبانی نمی‌شوند.
 
-## Themes
+## پوسته‌ها
 
-Choose a theme in **⋮ → Settings → Appearance**. Modern dark uses blue accents, Gradient dark uses violet accents, and Light provides a light interface. System and standard dark options are also available.
+از مسیر **⋮ ← تنظیمات ← ظاهر** پوسته را انتخاب کنید. پوستهٔ تیرهٔ مدرن رنگ آبی دارد، پوستهٔ تیرهٔ گرادیانی از رنگ بنفش استفاده می‌کند و پوستهٔ روشن نیز در دسترس است. گزینه‌های سیستم و تیرهٔ معمولی هم وجود دارند.
 
-![Preview of the Modern dark, Light, and Gradient dark inbox themes](docs/images/themes.png)
+![نمونهٔ پوسته‌های تیرهٔ مدرن، روشن و تیرهٔ گرادیانی](docs/images/themes.png)
 
-These are rendered previews with sample conversations. The appearance of status bars and screen spacing can vary by device.
+این تصاویر پیش‌نمایش برنامه با گفتگوهای نمونه هستند. نوار وضعیت و فاصله‌ها ممکن است در گوشی‌های مختلف تفاوت داشته باشند.
 
-## Features
+## امکانات
 
-- Send and receive SMS, including multipart messages and a choice of SIM when available.
-- Scan existing messages during setup and filter new messages locally. Review **Spam & blocked** and restore a message or trust a sender.
-- Protect contacts and common banking, verification and medical-result language, subject to the rule order and manual blocks.
-- Search message text, open a matching message, and return to the first unread message in a conversation.
-- English and Persian interfaces, message notifications, archives, and several themes.
+- ارسال و دریافت پیامک، پشتیبانی از پیام‌های چندبخشی و انتخاب سیم‌کارت در صورت وجود.
+- بررسی پیام‌های قبلی در زمان راه‌اندازی و تشخیص محلی پیام‌های جدید. از بخش **هرزنامه و مسدودشده‌ها** می‌توانید پیام را بازیابی یا فرستنده را مورد اعتماد کنید.
+- حفاظت از مخاطبان و عبارت‌های رایج بانکی، احراز هویت و جواب آزمایش با توجه به اولویت قواعد و مسدودسازی دستی.
+- جستجو در متن پیام‌ها، باز کردن نتیجهٔ مورد نظر و نمایش نخستین پیام خوانده‌نشده در گفتگو.
+- رابط فارسی و انگلیسی، اعلان پیام، بایگانی و پوسته‌های مختلف.
 
-Spam filtering uses rules, not a guarantee. It can miss advertising or move a legitimate message to spam. Check the spam folder, especially after setup, and restore important messages.
+تشخیص بر اساس قواعد انجام می‌شود و ممکن است پیام تبلیغاتی را تشخیص ندهد یا پیام مهمی را اشتباه به هرزنامه منتقل کند. به‌ویژه پس از راه‌اندازی، پوشهٔ هرزنامه را بررسی و پیام‌های مهم را بازیابی کنید.
 
-## Download and install
+## دانلود و نصب
 
-1. Download **Messages-1.0.1.apk** from the [Releases page](https://github.com/Shahbodshs/Messages-For-Iran-Remove-Spam-Messages/releases/latest). Android may ask you to allow installation from the browser or file manager you used.
-2. Open Messages and choose **Set up**, then select it as the default SMS app and grant the requested SMS permissions. Allow notifications if you want message alerts. Contacts and phone permissions enable contact names and SIM selection.
-3. If Android denies access to become the default SMS app, open **Settings → Apps → Messages → App info → ⋮ → Allow restricted settings** and confirm. The exact labels vary by device and Android version. This setting gives an app access to sensitive capabilities, so enable it only if you trust the developer and the APK.
-4. Return to Messages, finish granting permissions, and set it as your default SMS app. The app checks existing SMS once access is available. You can review filtered messages in **Spam & blocked**.
+۱. پس از انتشار، فایل **Messages-1.0.1.apk** را از [صفحهٔ انتشارها](https://github.com/Shahbodshs/Messages-For-Iran-Remove-Spam-Messages/releases/latest) دانلود کنید. اندروید ممکن است برای نصب از مرورگر یا فایل‌مدیر از شما اجازه بخواهد.
 
-Google documents the [restricted-settings steps](https://support.google.com/android/answer/12623953?hl=en). SMS messages remain in Android's SMS database. Other SMS apps may still display messages classified as spam here.
+۲. برنامه را باز کنید، گزینهٔ **راه‌اندازی** را بزنید، برنامه را به عنوان پیامک پیش‌فرض انتخاب کنید و مجوزهای پیامک را بدهید. برای اعلان‌ها مجوز اعلان را هم فعال کنید. مجوز مخاطبان و تلفن برای نام مخاطبان و انتخاب سیم‌کارت استفاده می‌شود.
 
-**SHA-256 of Messages-1.0.1.apk**
+۳. اگر اندروید اجازهٔ انتخاب برنامه به عنوان پیامک پیش‌فرض را نداد، به **تنظیمات ← برنامه‌ها ← Messages ← اطلاعات برنامه ← منوی سه‌نقطه ← Allow restricted settings / اجازه به تنظیمات محدودشده** بروید و تأیید کنید. نام گزینه‌ها با توجه به گوشی و نسخهٔ اندروید متفاوت است. این تنظیم امکان دسترسی به قابلیت‌های حساس را فراهم می‌کند؛ تنها در صورتی آن را فعال کنید که به سازنده و فایل اطمینان دارید.
+
+۴. به برنامه برگردید، مجوزهای لازم را کامل کنید و آن را به عنوان برنامهٔ پیش‌فرض پیامک انتخاب کنید. پس از فراهم شدن دسترسی، پیام‌های قبلی بررسی می‌شوند. نتیجه را در بخش **هرزنامه و مسدودشده‌ها** ببینید.
+
+[راهنمای گوگل برای تنظیمات محدودشده](https://support.google.com/android/answer/12623953?hl=en). پیامک‌ها در پایگاه دادهٔ پیامک اندروید باقی می‌مانند و سایر برنامه‌های پیامک نیز ممکن است آن‌ها را نمایش دهند.
+
+**SHA-256 فایل Messages-1.0.1.apk**
 
 ```
 19000c955b1fb4f97cc4f4eea6ad4b7b9c437b1e61e77b033c077ffce8fdee21
 ```
 
-## Privacy, distribution and scan results
+## حریم خصوصی، انتشار و نتیجهٔ اسکن
 
-The app has no internet permission, analytics, remote filtering service or cloud backup. SMS content is stored in Android's SMS provider. Classification and settings are stored locally, and a receive journal temporarily stores incoming content during processing. The source code is available for inspection in this repository.
+برنامه مجوز اینترنت، ابزار تحلیل، سرویس فیلتر از راه دور و پشتیبان‌گیری ابری ندارد. متن پیامک‌ها در پایگاه دادهٔ پیامک اندروید قرار دارد. اطلاعات دسته‌بندی و تنظیمات به صورت محلی ذخیره می‌شوند و در هنگام پردازش، محتوای پیام دریافتی موقتاً در گزارش دریافت نگهداری می‌شود. کد منبع این مخزن برای بررسی در دسترس است.
 
-The developer chose direct APK distribution because the Google Play developer registration fee is currently beyond the project's budget. Google lists a one-time US$25 Play Console registration fee. Android may display warnings or restrict sensitive permissions for apps installed outside an app store. A store warning or a registration fee alone cannot establish whether an app is safe.
+سازنده به دلیل محدودیت بودجه و هزینهٔ ثبت‌نام توسعه‌دهندهٔ Google Play، برنامه را فعلاً مستقیماً به صورت APK منتشر می‌کند. گوگل هزینهٔ یک‌بارهٔ ثبت‌نام Play Console را ۲۵ دلار آمریکا اعلام کرده است. اندروید ممکن است برای برنامه‌های نصب‌شده خارج از فروشگاه هشدار نمایش دهد یا دسترسی‌های حساس را محدود کند. هشدار فروشگاه یا هزینهٔ ثبت‌نام به تنهایی امنیت یک برنامه را مشخص نمی‌کند.
 
-The developer supplied screenshots of a VirusTotal scan. Most engines visible in them report **Undetected**, while **K7GW reports Trojan (005972731)**, and some engines could not process the file. The screenshots do not show a file hash or report link, so they do not establish that the scanned file is the APK above. A detection can be investigated with the vendor, but it cannot be dismissed or treated as proof of malware from the screenshot alone. Users can independently scan the exact APK, compare its SHA-256, and review the source.
+سازنده تصاویری از اسکن VirusTotal ارائه کرده است. بیشتر موتورهای قابل مشاهده نتیجهٔ **Undetected** دارند، اما **K7GW نتیجهٔ Trojan (005972731)** را نشان می‌دهد و بعضی موتورها نتوانسته‌اند فایل را پردازش کنند. هش فایل یا پیوند گزارش در تصاویر مشخص نیست، بنابراین نمی‌توان از روی تصاویر تأیید کرد که فایل اسکن‌شده همان APK بالا بوده است. این شناسایی را می‌توان با شرکت سازندهٔ موتور بررسی کرد، ولی از روی تصویر به تنهایی نمی‌توان آن را رد کرد یا وجود بدافزار را قطعی دانست. کاربران می‌توانند APK را جداگانه اسکن، SHA-256 آن را مقایسه و کد را بررسی کنند.
 
-The 1.0.1 APK is a non-debuggable release signed with the same development key used for prior beta builds, allowing Android to accept it as an update. The private key is not included in the repository and must be retained securely for future updates.
+نسخهٔ ۱.۰.۱ یک نسخهٔ انتشار غیرقابل اشکال‌زدایی است که با همان کلید توسعهٔ نسخه‌های آزمایشی امضا شده تا به‌روزرسانی آن‌ها ممکن باشد. کلید خصوصی در مخزن قرار ندارد و باید برای به‌روزرسانی‌های بعدی به صورت امن نگهداری شود.
 
-[Google Play registration details](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en) · [Android restricted settings](https://support.google.com/android/answer/12623953?hl=en)
+[اطلاعات ثبت‌نام Google Play](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en) · [تنظیمات محدودشدهٔ اندروید](https://support.google.com/android/answer/12623953?hl=en)
 
-## How it is built
+## فناوری و ساخت
 
-Kotlin and Jetpack Compose implement the Android interface with Material 3. Android Telephony handles SMS, Room stores local metadata, and DataStore stores preferences. The classifier is a separate pure Kotlin module. Builds use JDK 17, Gradle 8.11.1 and Android SDK 35.
+رابط برنامه با Kotlin، Jetpack Compose و Material 3 ساخته شده است. Android Telephony پیامک‌ها را مدیریت می‌کند، Room اطلاعات محلی را نگه می‌دارد و DataStore برای تنظیمات استفاده می‌شود. فیلتر در یک ماژول Kotlin جداگانه قرار دارد. برای ساخت از JDK 17، Gradle 8.11.1 و Android SDK 35 استفاده می‌شود.
 
 ```sh
 ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug
 ```
 
-See [development and build instructions](docs/DEVELOPMENT.md) for dependencies, architecture, permissions, tests and known limitations. Carrier delivery, dual SIM, and manufacturer-specific behavior require testing on actual devices.
+جزئیات وابستگی‌ها، ساختار، مجوزها، آزمون‌ها و محدودیت‌ها در [راهنمای توسعه](docs/DEVELOPMENT.md) آمده است. عملکرد اپراتور، دو سیم‌کارت و رفتار گوشی‌های مختلف به آزمایش روی دستگاه واقعی نیاز دارد.
 
-## License
+## مجوز
 
-This project is available under the [MIT License](LICENSE).
+این پروژه تحت [مجوز MIT](LICENSE) منتشر می‌شود.
