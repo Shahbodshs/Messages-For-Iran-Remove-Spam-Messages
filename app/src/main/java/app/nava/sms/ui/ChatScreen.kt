@@ -181,17 +181,22 @@ import java.util.*
         Box(Modifier.weight(1f).fillMaxWidth().background(colors.surface)) {
         LazyColumn(Modifier.fillMaxSize().alpha(if(boundaryCaptured || (items.isEmpty() && !loading)) 1f else 0f),state=list,reverseLayout=true,contentPadding=PaddingValues(horizontal=14.dp,vertical=20.dp),verticalArrangement=Arrangement.spacedBy(10.dp,Alignment.Bottom)) {
             itemsIndexed(reversedItems,key={_,m->m.id}) { index,m ->
+                var showTimestamp by rememberSaveable(m.id) { mutableStateOf(true) }
                 val date=SimpleDateFormat("EEE, MMM d",Locale.getDefault()).format(Date(m.date))
                 val previous=reversedItems.getOrNull(index+1)?.let { SimpleDateFormat("EEE, MMM d",Locale.getDefault()).format(Date(it.date)) }
                 Column {
                 if(date!=previous) Text(date,Modifier.fillMaxWidth().padding(top=12.dp,bottom=20.dp),textAlign=TextAlign.Center,color=colors.onSurfaceVariant,fontSize=12.sp)
                 if(m.id==firstUnreadId) NewMessagesDivider()
                 Column(Modifier.fillMaxWidth(),horizontalAlignment=if(m.incoming) Alignment.Start else Alignment.End) {
+                    Column(Modifier.widthIn(max=360.dp),horizontalAlignment=AbsoluteAlignment.Left) {
                     Row(verticalAlignment=Alignment.CenterVertically) {
                         if(selection.isNotEmpty()) Checkbox(m.id in selection,{selection=if(m.id in selection) selection-m.id else selection+m.id})
                         Column(Modifier.widthIn(max=320.dp).clip(RoundedCornerShape(topStart=22.dp,topEnd=22.dp,bottomStart=if(m.incoming) 5.dp else 22.dp,bottomEnd=if(m.incoming) 22.dp else 5.dp))
                             .background(if(m.id in selection || m.id==destination.targetMessageId) colors.secondaryContainer else if(m.incoming) colors.surfaceContainerHigh else outgoing)
-                            .combinedClickable(onClick={if(selection.isNotEmpty()) selection=if(m.id in selection) selection-m.id else selection+m.id},onLongClick={selection=selection+m.id})
+                            .combinedClickable(onClick={
+                                if(selection.isNotEmpty()) selection=if(m.id in selection) selection-m.id else selection+m.id
+                                else showTimestamp=!showTimestamp
+                            },onLongClick={selection=selection+m.id})
                             .padding(horizontal=17.dp,vertical=12.dp)) {
                             val textColor=if(m.incoming) colors.onSurface else if(meta.theme==0) colors.onPrimaryContainer else Color(0xFFF5E7EF)
                             val messageText=remember(m.body,textColor,selection) {
@@ -244,8 +249,8 @@ import java.util.*
                                 style=MaterialTheme.typography.bodyLarge.copy(textDirection=TextDirection.ContentOrLtr))
                         }
                     }
-                    Row(Modifier.padding(horizontal=7.dp,vertical=4.dp),verticalAlignment=Alignment.CenterVertically) {
-                        Text(timeLabel(m.date),fontSize=11.sp,color=colors.onSurfaceVariant)
+                    Row(Modifier.padding(horizontal=7.dp,vertical=4.dp).clickable { showTimestamp=!showTimestamp },verticalAlignment=Alignment.CenterVertically) {
+                        if(showTimestamp) Text(SimpleDateFormat("HH:mm",Locale.getDefault()).format(Date(m.date)),fontSize=11.sp,color=colors.onSurfaceVariant)
                         if(!m.incoming) {
                             Spacer(Modifier.width(5.dp))
                             Icon(when { m.type==5->Icons.Outlined.ErrorOutline; m.type==4->Icons.Outlined.Schedule; m.status==0->Icons.Outlined.DoneAll; else->Icons.Outlined.Check },null,Modifier.size(14.dp),tint=if(m.type==5) colors.error else colors.onSurfaceVariant)
@@ -253,6 +258,7 @@ import java.util.*
                         }
                     }
                     if(m.type==5) TextButton(onClick={vm.run {vm.repo.retry(m)}}) {Text(s("Retry","تلاش دوباره"))}
+                    }
                 }
                 }
             }

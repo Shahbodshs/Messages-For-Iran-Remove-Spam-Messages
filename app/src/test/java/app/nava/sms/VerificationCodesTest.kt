@@ -19,7 +19,15 @@ class VerificationCodesTest {
         assertEquals(emptyList<String>(), codes("مبلغ: 10,877,500 ریال\nبفرمایید رمز پویا\nخرید\n19:51"))
     }
 
-    @Test fun supportsMultipleCodesAndRejectsOverlongNumbers() {
-        assertEquals(listOf("1234", "567890"), codes("کد: 1234 و رمز: 567890\nکد: 123456789"))
+    @Test fun supportsLongerCodesAndRejectsVeryLongNumbers() {
+        assertEquals(listOf("1234", "567890", "123456789"), codes("کد: 1234 و رمز: 567890\nکد: 123456789\nکد: 1234567890123"))
     }
+    @Test fun recognizesGenericLabelsAndAlphanumericCodes() {
+        assertEquals(listOf("AB12CD", "۱۲۳۴۵۶", "123456", "ABCDEFG"), codes("شناسه: AB12CD\nپیگیری: ۱۲۳۴۵۶\nReference: 123456\nCode: ABCDEFG"))
+    }
+
+    @Test fun doesNotSelectCurrencyAmountsOrDates() {
+        assertEquals(emptyList<String>(), codes("مبلغ: 10877500 ریال\nprice: 12345 rials\nزمان: 19:51"))
+    }
+
 }

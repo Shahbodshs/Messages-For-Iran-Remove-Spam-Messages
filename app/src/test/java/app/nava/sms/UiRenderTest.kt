@@ -359,6 +359,20 @@ class UiRenderTest {
         ui.waitUntil(15000) {ui.onNodeWithText("Modern dark").fetchSemanticsNode(); vm.preferences.value.appearance=="gradient" || vm.error.value!=null}
         org.junit.Assert.assertNull(vm.error.value)
     }
+    @Test fun messageTimestampShowsActualTimeAndToggles() {
+        val vm=model()
+        val address="09121234567"
+        val timestamp=java.util.Calendar.getInstance().apply { add(java.util.Calendar.DAY_OF_YEAR,-10); set(java.util.Calendar.HOUR_OF_DAY,9); set(java.util.Calendar.MINUTE,37) }.timeInMillis
+        vm.repo.messages.value=listOf(Sms(2222,address,"Timestamp test message",timestamp,0,1,true,-1,1,2222))
+        val label=java.text.SimpleDateFormat("HH:mm",java.util.Locale.getDefault()).format(java.util.Date(timestamp))
+        ui.setContent { NavaTheme(Preferences(appearance="dark",language="en")) { Surface { ChatScreen(vm,Destination("chat",address)) } } }
+        ui.waitUntil(15000) { ui.onAllNodesWithText("Timestamp test message").fetchSemanticsNodes().isNotEmpty() }
+        ui.onNodeWithText(label).assertExists()
+        ui.onNodeWithText("Timestamp test message").performClick()
+        ui.onNodeWithText(label).assertDoesNotExist()
+        ui.onNodeWithText("Timestamp test message").performClick()
+        ui.onNodeWithText(label).assertExists()
+    }
     private fun capture(name: String) {
         ui.runOnIdle {
             val view=ui.activity.window.decorView
