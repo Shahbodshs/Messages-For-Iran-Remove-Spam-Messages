@@ -10,6 +10,16 @@ class SpamClassifierTest {
             assertFalse(it, engine.classify("50003223", it).spam)
         }
     }
+    @Test fun serviceAndRequestMessagesRemainProtectedWithOptOut() {
+        listOf("کد ورود شما ۱۲۳۴۵۶ لغو11", "کد تأیید: 1234 لغو ۱۱",
+            "درخواست آزمایش شما ثبت شد لغو11", "درخواست شما در سامانه تایید شد لغو11",
+            "درخواست لغو ١١").forEach { body ->
+            assertFalse(body,engine.classify("50003223",body).spam)
+        }
+        assertTrue(engine.classify("50003223","فروش ویژه لغو11").spam)
+        assertTrue(engine.classify("50003223","کد ورود 1234 تخفیف لغو11").spam)
+        assertTrue(engine.classify("50003223","درخواست شما تایید شد لغو11",policy=SenderPolicy.BLOCKED).spam)
+    }
     @Test fun `opt out and non heart pictographs identify promotional messages`() {
         listOf("لغو11", "لغو ۱۱", "🇮🇷", "💻", "⚫", "🔴", "🎁", "🟢").forEach {
             assertTrue(it, engine.classify("09121234567", "سلام $it").spam)

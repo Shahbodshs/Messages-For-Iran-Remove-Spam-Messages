@@ -150,7 +150,7 @@ class MessageRepository(private val app: NavaApp, private val db: NavaDatabase,
                 yield()
             }
             mutex.withLock { loadLocked() }
-            settings.boolean("history_scan_v4_complete",true)
+            settings.boolean("history_scan_v5_complete",true)
             historyScan.value = HistoryScanProgress(HistoryScanPhase.COMPLETE,checked,ids.size,spam)
         } catch(e: CancellationException) {
             historyScan.value = historyScan.value.copy(phase=HistoryScanPhase.IDLE)

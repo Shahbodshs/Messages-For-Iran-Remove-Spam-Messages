@@ -26,17 +26,17 @@ Spam filtering uses rules, not a guarantee. It can miss advertising or move a le
 
 ## Download and install
 
-1. Download **Messages-1.0.3.apk** from the [Releases page](https://github.com/Shahbodshs/Messages-For-Iran-Remove-Spam-Messages/releases/latest). Android may ask you to allow installation from the browser or file manager you used.
+1. Download **Messages-1.0.4.apk** from the [Releases page](https://github.com/Shahbodshs/Messages-For-Iran-Remove-Spam-Messages/releases/latest). Android may ask you to allow installation from the browser or file manager you used.
 2. Open Messages and choose **Set up**, then select it as the default SMS app and grant the requested SMS permissions. Allow notifications if you want message alerts. Contacts and phone permissions enable contact names and SIM selection.
 3. If Android denies access to become the default SMS app, open **Settings → Apps → Messages → App info → ⋮ → Allow restricted settings** and confirm. The exact labels vary by device and Android version. This setting gives an app access to sensitive capabilities, so enable it only if you trust the developer and the APK.
 4. Return to Messages, finish granting permissions, and set it as your default SMS app. The app checks existing SMS once access is available. You can review filtered messages in **Spam & blocked**.
 
 Google documents the [restricted-settings steps](https://support.google.com/android/answer/12623953?hl=en). SMS messages remain in Android's SMS database. Other SMS apps may still display messages classified as spam here.
 
-**SHA-256 of Messages-1.0.3.apk**
+**SHA-256 of Messages-1.0.4.apk**
 
 ```
-53196c57feb36d4bd90c35595fcb209a04c80f8425ca8f69493ee18e70f90355
+e7d06c788bf934ac5771828eef303ef0c79aff8c44f11eb82b23f979c5091c2d
 ```
 
 ## Privacy, distribution and scan results
@@ -47,7 +47,7 @@ The developer chose direct APK distribution because the Google Play developer re
 
 The developer supplied screenshots of a VirusTotal scan. Most engines visible in them report **Undetected**, while **K7GW reports Trojan (005972731)**, and some engines could not process the file. The screenshots do not show a file hash or report link, so they do not establish that the scanned file is the APK above. A detection can be investigated with the vendor, but it cannot be dismissed or treated as proof of malware from the screenshot alone. Users can independently scan the exact APK, compare its SHA-256, and review the source.
 
-The 1.0.3 APK is a non-debuggable release signed with the same development key used for prior beta builds, allowing Android to accept it as an update. The private key is not included in the repository and must be retained securely for future updates.
+The 1.0.4 APK is a non-debuggable release signed with the same development key used for prior beta builds, allowing Android to accept it as an update. The private key is not included in the repository and must be retained securely for future updates.
 
 [Google Play registration details](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en) · [Android restricted settings](https://support.google.com/android/answer/12623953?hl=en)
 

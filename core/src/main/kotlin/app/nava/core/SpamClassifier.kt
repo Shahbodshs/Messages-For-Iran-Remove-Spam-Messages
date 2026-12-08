@@ -14,6 +14,12 @@ class SpamClassifier {
         ContentRules.mandatorySpam.firstOrNull { it.matches(normalized, dense) }?.let {
             return Verdict(true, "PROMOTIONAL_CONTENT", it.text)
         }
+        ContentRules.importantWithOptOut.firstOrNull { it.matches(normalized, dense) }?.let {
+            return Verdict(false, "PROTECTED", it.id)
+        }
+        if (ContentRules.optOut.matches(normalized, dense)) {
+            return Verdict(true, "PROMOTIONAL_CONTENT", ContentRules.optOut.text)
+        }
         if (isContact) return Verdict(false, "CONTACT")
         ContentRules.important.firstOrNull { it.matches(normalized, dense) }?.let {
             return Verdict(false, "PROTECTED", it.id)

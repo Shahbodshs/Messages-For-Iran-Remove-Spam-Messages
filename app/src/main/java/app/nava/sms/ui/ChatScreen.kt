@@ -188,7 +188,7 @@ import java.util.*
                 if(date!=previous) Text(date,Modifier.fillMaxWidth().padding(top=12.dp,bottom=20.dp),textAlign=TextAlign.Center,color=colors.onSurfaceVariant,fontSize=12.sp)
                 if(m.id==firstUnreadId) NewMessagesDivider()
                 Column(Modifier.fillMaxWidth(),horizontalAlignment=if(m.incoming) Alignment.Start else Alignment.End) {
-                    Column(Modifier.widthIn(max=360.dp),horizontalAlignment=AbsoluteAlignment.Left) {
+                    Column(Modifier.widthIn(max=360.dp),horizontalAlignment=if(m.incoming) AbsoluteAlignment.Left else AbsoluteAlignment.Right) {
                     Row(verticalAlignment=Alignment.CenterVertically) {
                         if(selection.isNotEmpty()) Checkbox(m.id in selection,{selection=if(m.id in selection) selection-m.id else selection+m.id})
                         Column(Modifier.widthIn(max=320.dp).clip(RoundedCornerShape(topStart=22.dp,topEnd=22.dp,bottomStart=if(m.incoming) 5.dp else 22.dp,bottomEnd=if(m.incoming) 22.dp else 5.dp))

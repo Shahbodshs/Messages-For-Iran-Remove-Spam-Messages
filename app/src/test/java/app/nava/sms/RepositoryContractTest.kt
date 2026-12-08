@@ -48,7 +48,7 @@ class RepositoryContractTest {
         ShadowContentResolver.registerProviderInternal("sms",provider)
         ShadowContentResolver.registerProviderInternal("mms-sms",provider)
         app.settings.boolean("protection",true)
-        app.settings.boolean("history_scan_v4_complete",false)
+        app.settings.boolean("history_scan_v5_complete",false)
         repo.refresh()
     }
     @After fun close() { app.db.close() }
@@ -229,6 +229,20 @@ class RepositoryContractTest {
         assertEquals(HistoryScanProgress(HistoryScanPhase.COMPLETE,5,5,3),repo.historyScan.value)
         assertTrue(app.settings.flow.first().historyScanComplete)
         assertEquals(0,app.getSystemService(NotificationManager::class.java).activeNotifications.size)
+    }
+    @Test fun updatedHistoryScanRestoresPreviouslyFilteredServiceMessages()=runBlocking {
+        val service=oldMessage("درخواست شما تایید شد لغو11","50003223",read=true)
+        val promo=oldMessage("فروش ویژه لغو11","50003224",read=true)
+        repo.refresh()
+        val before=repo.messages.value.associateBy { it.id }
+        repo.dao.saveMeta(MessageMeta(service,before[service]!!.signature,true,"PROMOTIONAL_CONTENT","لغو11",true))
+        repo.dao.saveMeta(MessageMeta(promo,before[promo]!!.signature,true,"PROMOTIONAL_CONTENT","لغو11",true))
+        app.settings.boolean("history_scan_v4_complete",true)
+        repo.scanHistoryIfNeeded()
+        val rows=repo.messages.value.associateBy { it.id }
+        assertFalse(rows[service]!!.spam)
+        assertTrue(rows[promo]!!.spam)
+        assertTrue(app.settings.flow.first().historyScanComplete)
     }
     @Test fun historyScanHonorsSenderRulesAndRestorationAndRejectsRecycledMetadata()=runBlocking {
         val blocked=oldMessage("رمز ورود 12345","09121111111")

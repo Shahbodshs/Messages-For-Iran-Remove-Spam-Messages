@@ -14,7 +14,7 @@ class SettingsStore(private val context: Context) {
         p[booleanPreferencesKey("protection")] ?: true, p[stringPreferencesKey("appearance")] ?: "system",
         p[booleanPreferencesKey("dynamic")] ?: false, p[stringPreferencesKey("language")] ?: "system",
         p[booleanPreferencesKey("notifications")] ?: true, p[booleanPreferencesKey("previews")] ?: true,
-        p[booleanPreferencesKey("history_scan_v4_complete")] ?: false) }
+        p[booleanPreferencesKey("history_scan_v5_complete")] ?: false) }
     suspend fun boolean(key: String, value: Boolean) { context.preferences.edit { it[booleanPreferencesKey(key)] = value } }
     suspend fun string(key: String, value: String) { context.preferences.edit { it[stringPreferencesKey(key)] = value } }
 }

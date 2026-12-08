@@ -373,6 +373,16 @@ class UiRenderTest {
         ui.onNodeWithText("Timestamp test message").performClick()
         ui.onNodeWithText(label).assertExists()
     }
+    @Test fun outgoingStatusIsAlignedToRightOfMessage() {
+        val vm=model()
+        val address="09121234567"
+        vm.repo.messages.value=listOf(Sms(2223,address,"A message wide enough to check status alignment",System.currentTimeMillis(),0,2,true,0,1,2223))
+        ui.setContent { NavaTheme(Preferences(appearance="dark",language="en")) { Surface { ChatScreen(vm,Destination("chat",address)) } } }
+        ui.waitUntil(15000) { ui.onAllNodesWithText("Delivered").fetchSemanticsNodes().isNotEmpty() }
+        val message=ui.onNodeWithText("A message wide enough to check status alignment").getUnclippedBoundsInRoot()
+        val status=ui.onNodeWithText("Delivered").getUnclippedBoundsInRoot()
+        org.junit.Assert.assertTrue("Delivery status should be on the right",(status.left.value + status.right.value) > (message.left.value + message.right.value))
+    }
     private fun capture(name: String) {
         ui.runOnIdle {
             val view=ui.activity.window.decorView

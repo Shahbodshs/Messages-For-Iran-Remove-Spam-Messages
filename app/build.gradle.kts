@@ -11,8 +11,8 @@ android {
         applicationId = "app.nava.sms"
         minSdk = 26
         targetSdk = 35
-        versionCode = 19
-        versionName = "1.0.3"
+        versionCode = 20
+        versionName = "1.0.4"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true; buildConfig = true }
